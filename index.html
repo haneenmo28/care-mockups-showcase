@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Healthcare Mobile App — 4 Brand Identities Showcase</title>
+
+  <!-- Google Fonts for all 4 distinct brand identities -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --shell-bg: #f4f6f8;
+      --shell-surface: #ffffff;
+      --shell-border: rgba(15, 23, 42, 0.09);
+      --shell-ink: #0f172a;
+      --shell-muted: #526071;
+      --shell-accent: #0d7a8a;
+      --shell-accent-ink: #ffffff;
+      --shell-accent-soft: rgba(13, 122, 138, 0.1);
+      --shell-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mobile-canvas: #f6f9fa;
+    }
+
+    body[data-shell-theme="warm"] {
+      --shell-bg: #f5f0e8;
+      --shell-surface: #fffdf9;
+      --shell-border: rgba(68, 52, 38, 0.11);
+      --shell-ink: #2a211b;
+      --shell-muted: #6c5d51;
+      --shell-accent: #c85a32;
+      --shell-accent-ink: #fffdf9;
+      --shell-accent-soft: rgba(200, 90, 50, 0.1);
+      --mobile-canvas: #fbf7f0;
+    }
+
+    body[data-shell-theme="dark"] {
+      --shell-bg: #080d12;
+      --shell-surface: #111822;
+      --shell-border: rgba(148, 163, 184, 0.14);
+      --shell-ink: #f1f5f9;
+      --shell-muted: #94a3b8;
+      --shell-accent: #22d3ee;
+      --shell-accent-ink: #07131a;
+      --shell-accent-soft: rgba(34, 211, 238, 0.14);
+      --mobile-canvas: #0b1117;
+    }
+
+    body[data-shell-theme="futuristic"] {
+      --shell-bg: #eef2fb;
+      --shell-surface: rgba(255, 255, 255, 0.94);
+      --shell-border: rgba(91, 92, 230, 0.14);
+      --shell-ink: #171936;
+      --shell-muted: #596082;
+      --shell-accent: #5b5ce6;
+      --shell-accent-ink: #ffffff;
+      --shell-accent-soft: rgba(91, 92, 230, 0.11);
+      --mobile-canvas: #eff3fd;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* WhatsApp In-App Browser Safe Reset */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      font-family: var(--shell-font);
+      background-color: var(--mobile-canvas);
+      color: var(--shell-ink);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    @media (min-width: 768px) {
+      html, body {
+        background-color: var(--shell-bg);
+      }
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .phone-scroll::-webkit-scrollbar { width: 4px; }
+    .phone-scroll::-webkit-scrollbar-track { background: transparent; }
+    .phone-scroll::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.25); border-radius: 99px; }
+
+    /* =====================================================================
+       4 DISTINCT MOBILE APP THEME TOKEN SYSTEMS
+       ===================================================================== */
+    .phone-app[data-theme="clinical"] {
+      --app-bg: #f6f9fa;
+      --app-bg-image: none;
+      --app-surface: #ffffff;
+      --app-surface-2: #edf4f6;
+      --app-border: #dce7eb;
+      --app-divider: #e7eff2;
+      --app-ink: #0f252e;
+      --app-muted: #546d78;
+      --app-accent: #0d7a8a;
+      --app-accent-ink: #ffffff;
+      --app-accent-soft: #e3f4f6;
+      --app-secondary: #15803d;
+      --app-secondary-soft: #e7f6ec;
+      --app-warn: #b45309;
+      --app-warn-soft: #fef3e2;
+      --app-danger: #c81e3a;
+      --app-danger-soft: #fdebed;
+      --app-info: #1d64a8;
+      --app-info-soft: #e8f2fc;
+      --app-font-display: "Plus Jakarta Sans", sans-serif;
+      --app-font-body: "DM Sans", sans-serif;
+      --app-font-mono: "JetBrains Mono", monospace;
+      --app-radius-card: 12px;
+      --app-radius-btn: 10px;
+      --app-radius-input: 10px;
+      --app-card-shadow: 0 1px 2px rgba(15, 37, 46, 0.04);
+      --app-card-padding: 14px;
+      --app-section-gap: 14px;
+      --app-nav-bg: #ffffff;
+      --app-nav-border: #dce7eb;
+      --app-backdrop: none;
+      --app-tracking-body: 0em;
+    }
+
+    .phone-app[data-theme="warm"] {
+      --app-bg: #fbf7f0;
+      --app-bg-image: none;
+      --app-surface: #ffffff;
+      --app-surface-2: #f4ece0;
+      --app-border: #eadfce;
+      --app-divider: #efe6d8;
+      --app-ink: #2b221c;
+      --app-muted: #706053;
+      --app-accent: #c85a32;
+      --app-accent-ink: #fffdf9;
+      --app-accent-soft: #faeae2;
+      --app-secondary: #4e7a66;
+      --app-secondary-soft: #e7f1ec;
+      --app-warn: #b56b17;
+      --app-warn-soft: #fcf1df;
+      --app-danger: #b83b3b;
+      --app-danger-soft: #fbe9e9;
+      --app-info: #4b6e8c;
+      --app-info-soft: #eaf1f7;
+      --app-font-display: "Fraunces", Georgia, serif;
+      --app-font-body: "Manrope", sans-serif;
+      --app-font-mono: "IBM Plex Mono", monospace;
+      --app-radius-card: 22px;
+      --app-radius-btn: 18px;
+      --app-radius-input: 18px;
+      --app-card-shadow: 0 6px 20px rgba(72, 48, 28, 0.06);
+      --app-card-padding: 16px;
+      --app-section-gap: 16px;
+      --app-nav-bg: #fffdf9;
+      --app-nav-border: #eadfce;
+      --app-backdrop: none;
+      --app-tracking-body: 0em;
+    }
+
+    .phone-app[data-theme="dark"] {
+      --app-bg: #0b1117;
+      --app-bg-image: none;
+      --app-surface: #131c26;
+      --app-surface-2: #1a2634;
+      --app-border: #253447;
+      --app-divider: #1d2a3a;
+      --app-ink: #f1f5f9;
+      --app-muted: #93a6bc;
+      --app-accent: #22d3ee;
+      --app-accent-ink: #07131a;
+      --app-accent-soft: rgba(34, 211, 238, 0.14);
+      --app-secondary: #10b981;
+      --app-secondary-soft: rgba(16, 185, 129, 0.15);
+      --app-warn: #f59e0b;
+      --app-warn-soft: rgba(245, 158, 11, 0.16);
+      --app-danger: #fb7185;
+      --app-danger-soft: rgba(244, 63, 94, 0.18);
+      --app-info: #60a5fa;
+      --app-info-soft: rgba(96, 165, 250, 0.16);
+      --app-font-display: "Archivo", sans-serif;
+      --app-font-body: "Public Sans", sans-serif;
+      --app-font-mono: "JetBrains Mono", monospace;
+      --app-radius-card: 6px;
+      --app-radius-btn: 4px;
+      --app-radius-input: 4px;
+      --app-card-shadow: none;
+      --app-card-padding: 12px;
+      --app-section-gap: 10px;
+      --app-nav-bg: #0f1720;
+      --app-nav-border: #223042;
+      --app-backdrop: none;
+      --app-tracking-body: 0.01em;
+    }
+
+    .phone-app[data-theme="futuristic"] {
+      --app-bg: #eff3fd;
+      --app-bg-image:
+        radial-gradient(circle at 12% 10%, rgba(165, 180, 252, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 88% 26%, rgba(125, 211, 252, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(216, 180, 254, 0.28) 0%, transparent 48%);
+      --app-surface: rgba(255, 255, 255, 0.82);
+      --app-surface-2: rgba(236, 241, 255, 0.82);
+      --app-border: rgba(255, 255, 255, 0.9);
+      --app-divider: rgba(91, 92, 230, 0.11);
+      --app-ink: #171a38;
+      --app-muted: #586085;
+      --app-accent: #5b5ce6;
+      --app-accent-ink: #ffffff;
+      --app-accent-soft: rgba(91, 92, 230, 0.12);
+      --app-secondary: #0d9488;
+      --app-secondary-soft: rgba(13, 148, 136, 0.12);
+      --app-warn: #c26d18;
+      --app-warn-soft: rgba(245, 158, 11, 0.14);
+      --app-danger: #d9385a;
+      --app-danger-soft: rgba(217, 56, 90, 0.13);
+      --app-info: #0284c7;
+      --app-info-soft: rgba(2, 132, 199, 0.12);
+      --app-font-display: "Outfit", sans-serif;
+      --app-font-body: "Plus Jakarta Sans", sans-serif;
+      --app-font-mono: "IBM Plex Mono", monospace;
+      --app-radius-card: 24px;
+      --app-radius-btn: 16px;
+      --app-radius-input: 16px;
+      --app-card-shadow: 0 10px 28px rgba(78, 86, 168, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --app-card-padding: 15px;
+      --app-section-gap: 14px;
+      --app-nav-bg: rgba(255, 255, 255, 0.92);
+      --app-nav-border: rgba(255, 255, 255, 0.96);
+      --app-backdrop: blur(14px);
+      --app-tracking-body: 0em;
+    }
+
+    .phone-app {
+      background-color: var(--app-bg);
+      background-image: var(--app-bg-image);
+      color: var(--app-ink);
+      font-family: var(--app-font-body);
+      letter-spacing: var(--app-tracking-body);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .app-display { font-family: var(--app-font-display); }
+    .app-mono { font-family: var(--app-font-mono); font-variant-numeric: tabular-nums; }
+
+    .care-card {
+      background: var(--app-surface);
+      border: 1px solid var(--app-border);
+      border-radius: var(--app-radius-card);
+      box-shadow: var(--app-card-shadow);
+      padding: var(--app-card-padding);
+      backdrop-filter: var(--app-backdrop);
+      -webkit-backdrop-filter: var(--app-backdrop);
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+
+    .care-card-interactive { cursor: pointer; }
+    .care-card-interactive:active { transform: scale(0.985); }
+
+    .care-btn-primary {
+      background: var(--app-accent);
+      color: var(--app-accent-ink);
+      border-radius: var(--app-radius-btn);
+      font-family: var(--app-font-display);
+      font-weight: 600;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+    .phone-app[data-theme="futuristic"] .care-btn-primary {
+      background: linear-gradient(135deg, #5b5ce6 0%, #3b82f6 100%);
+      box-shadow: 0 8px 20px rgba(91, 92, 230, 0.28);
+    }
+    .care-btn-primary:active { transform: scale(0.98); }
+
+    .care-btn-ghost {
+      background: var(--app-surface-2);
+      color: var(--app-ink);
+      border: 1px solid var(--app-border);
+      border-radius: var(--app-radius-btn);
+    }
+
+    .care-input {
+      background: var(--app-surface);
+      color: var(--app-ink);
+      border: 1px solid var(--app-border);
+      border-radius: var(--app-radius-input);
+      outline: none;
+    }
+    .care-input:focus {
+      border-color: var(--app-accent);
+      box-shadow: 0 0 0 3px var(--app-accent-soft);
+    }
+    .care-input::placeholder { color: var(--app-muted); opacity: 0.85; }
+
+    .care-divider { border-color: var(--app-divider); }
+
+    /* Fixed header spacing on mobile for reliable WhatsApp rendering */
+    .mobile-top-spacer { height: 52px; }
+    @media (min-width: 768px) {
+      .mobile-top-spacer { height: 0; }
+    }
+
+    .app-bottom-nav-wrap {
+      background: var(--app-nav-bg);
+      border-top: 1px solid var(--app-nav-border);
+      padding: 4px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .phone-app[data-theme="warm"] .app-bottom-nav-wrap {
+      padding: 6px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(to top, var(--app-bg) 78%, transparent);
+      border-top: none;
+    }
+    .phone-app[data-theme="warm"] .app-bottom-nav-inner {
+      background: var(--app-nav-bg);
+      border: 1px solid var(--app-nav-border);
+      border-radius: 26px;
+      box-shadow: 0 8px 24px rgba(72, 48, 28, 0.09);
+      padding: 4px 6px;
+    }
+
+    .phone-app[data-theme="futuristic"] .app-bottom-nav-wrap {
+      padding: 6px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: transparent;
+      border-top: none;
+    }
+    .phone-app[data-theme="futuristic"] .app-bottom-nav-inner {
+      background: var(--app-nav-bg);
+      border: 1px solid var(--app-nav-border);
+      border-radius: 28px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 30px rgba(78, 86, 168, 0.14);
+      padding: 4px 6px;
+    }
+
+    .phone-app[data-theme="dark"] .app-bottom-nav-wrap {
+      padding: 0 0 calc(8px + env(safe-area-inset-bottom, 0px));
+      background: #0d141d;
+      border-top: 1px solid #223042;
+    }
+
+    .phone-app[data-theme="clinical"] .app-bottom-nav-wrap {
+      padding: 2px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: #ffffff;
+      border-top: 1px solid #dce7eb;
+    }
+
+    .alert-card-critical {
+      background: var(--app-danger-soft);
+      border-color: var(--app-danger);
+    }
+    .phone-app[data-theme="clinical"] .alert-card-critical {
+      background: #ffffff;
+      border-color: rgba(200, 30, 58, 0.38);
+    }
+    .phone-app[data-theme="warm"] .alert-card-critical {
+      background: #fdf2f0;
+      border-color: rgba(184, 59, 59, 0.28);
+    }
+    .phone-app[data-theme="dark"] .alert-card-critical {
+      background: rgba(244, 63, 94, 0.11);
+      border-color: rgba(251, 113, 133, 0.55);
+    }
+    .phone-app[data-theme="futuristic"] .alert-card-critical {
+      background: rgba(255, 245, 248, 0.85);
+      border-color: rgba(217, 56, 90, 0.35);
+    }
+
+    .shell-input {
+      background: var(--shell-bg);
+      color: var(--shell-ink);
+      border: 1px solid var(--shell-border);
+      outline: none;
+    }
+    .shell-input:focus { border-color: var(--shell-accent); }
+  </style>
+</head>
+<body data-shell-theme="clinical">
+
+  <!-- TOP SWITCHER BAR: Fixed on mobile (reliable in WhatsApp), sticky on desktop -->
+  <header
+    class="fixed md:sticky top-0 left-0 right-0 z-50 w-full border-b"
+    style="background-color: var(--shell-surface); border-color: var(--shell-border); padding-top: env(safe-area-inset-top, 0px);"
+  >
+    <div class="w-full md:max-w-7xl md:mx-auto px-2.5 md:px-6 h-[52px] flex items-center justify-between gap-2">
+      <!-- Desktop-only Title -->
+      <div class="hidden md:flex items-center shrink-0">
+        <span class="text-sm lg:text-base font-bold tracking-tight whitespace-nowrap" style="color: var(--shell-ink);">
+          Care App Visual Direction Review
+        </span>
+      </div>
+
+      <!-- Horizontal-Scrolling Pill Row for 4 Brand Identities -->
+      <nav
+        id="identity-switcher"
+        aria-label="Brand identity switcher"
+        class="flex-1 min-w-0 md:flex-none flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"
+      ></nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Mobile-only Vote Sheet Button -->
+        <button
+          id="open-mobile-vote-btn"
+          type="button"
+          class="md:hidden h-8 px-2.5 text-[11px] font-bold rounded-full whitespace-nowrap shrink-0 flex items-center gap-1 cursor-pointer"
+          style="background: var(--shell-accent); color: var(--shell-accent-ink);"
+        >
+          <span>Vote</span>
+        </button>
+
+        <!-- Login Toggle -->
+        <button
+          id="toggle-login-btn"
+          type="button"
+          class="h-8 md:h-9 px-2.5 md:px-3.5 text-[11px] md:text-xs font-semibold rounded-full md:rounded-lg border whitespace-nowrap shrink-0 flex items-center gap-1 cursor-pointer"
+          style="border-color: var(--shell-border); color: var(--shell-ink); background: var(--shell-surface);"
+        >
+          <span id="toggle-login-icon" aria-hidden="true"></span>
+          <span id="toggle-login-label">Login</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Spacer for fixed mobile header -->
+  <div class="mobile-top-spacer"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="w-full md:max-w-7xl md:mx-auto p-0 md:px-6 md:py-8">
+    <div class="w-full md:grid md:grid-cols-12 md:gap-7 lg:gap-10 items-start">
+
+      <!-- APP COLUMN -->
+      <section class="w-full md:col-span-6 lg:col-span-5 flex flex-col md:items-center">
+        <div
+          id="phone-app"
+          data-theme="clinical"
+          class="phone-app relative w-full min-h-[100vh] rounded-none border-0 shadow-none p-0 flex flex-col md:min-h-0 md:max-w-[390px] md:h-[780px] md:rounded-[32px] md:border-8 md:border-slate-900 md:shadow-2xl md:overflow-hidden"
+        >
+          <!-- Desktop-Only Simulated Status Bar -->
+          <div class="hidden md:flex px-6 pt-3 pb-2 items-center justify-between text-[12px] font-semibold shrink-0 select-none z-20" style="color: var(--app-ink);">
+            <span class="tabular-nums">9:41</span>
+            <div class="w-24 h-5 rounded-full bg-black/90 mx-auto"></div>
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M2 18h3v3H2v-3zm5-4h3v7H7v-7zm5-4h3v11h-3V10zm5-5h3v16h-3V5z"/></svg>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+              <svg class="w-5 h-3.5" viewBox="0 0 28 14" fill="none"><rect x="1" y="2" width="22" height="10" rx="2.5" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="4.5" width="16" height="5" rx="1" fill="currentColor"/><path d="M25 5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <!-- Toast Banner -->
+          <div
+            id="app-toast"
+            class="pointer-events-none opacity-0 transition-opacity duration-200 fixed md:absolute top-16 left-4 right-4 z-[70] px-3.5 py-2.5 text-xs font-medium text-center shadow-lg"
+            style="background: var(--app-ink); color: var(--app-bg); border-radius: var(--app-radius-btn);"
+            role="status"
+          ></div>
+
+          <!-- Scrollable App Viewport -->
+          <div id="phone-viewport" class="phone-scroll w-full flex-1 pb-24 md:pb-4 md:overflow-y-auto overflow-x-hidden"></div>
+
+          <!-- Bottom Navigation Bar -->
+          <div id="phone-bottom-nav" class="app-bottom-nav-wrap fixed bottom-0 left-0 right-0 w-full z-40 md:static md:w-auto md:shrink-0">
+            <div id="phone-bottom-nav-inner" class="app-bottom-nav-inner grid grid-cols-4 items-center"></div>
+          </div>
+        </div>
+
+        <!-- Desktop-Only Active Screen Tag -->
+        <div class="hidden md:flex mt-3.5 items-center gap-2 text-xs" style="color: var(--shell-muted);">
+          <span>Previewing</span>
+          <span>·</span>
+          <code id="active-dart-file" class="font-mono font-medium" style="color: var(--shell-ink);">dashboard_screen.dart</code>
+        </div>
+      </section>
+
+      <!-- DESKTOP SIDE PANEL -->
+      <aside class="hidden md:block md:col-span-6 lg:col-span-7 space-y-5">
+        <div class="rounded-2xl p-6 border" style="background: var(--shell-surface); border-color: var(--shell-border);">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="text-xs font-medium mb-1.5 flex items-center gap-2" style="color: var(--shell-muted);">
+                <span id="spec-direction-index">Direction 01 of 04</span>
+                <span>·</span>
+                <span id="spec-direction-label">Clinical Minimal</span>
+              </div>
+              <h1 id="spec-brand-name" class="text-2xl lg:text-3xl font-bold tracking-tight" style="color: var(--shell-ink);">VelaMed</h1>
+            </div>
+            <div id="spec-brand-mark" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"></div>
+          </div>
+          <p id="spec-vibe" class="mt-3 text-sm leading-relaxed" style="color: var(--shell-muted);"></p>
+          <div class="mt-5 pt-5 border-t grid grid-cols-2 lg:grid-cols-4 gap-4" style="border-color: var(--shell-border);">
+            <div><div class="text-[11px] font-medium" style="color: var(--shell-muted);">Card Radius</div><div id="spec-radius" class="mt-1 text-sm font-semibold tabular-nums" style="color: var(--shell-ink);"></div></div>
+            <div><div class="text-[11px] font-medium" style="color: var(--shell-muted);">Surface Style</div><div id="spec-surface-style" class="mt-1 text-sm font-semibold" style="color: var(--shell-ink);"></div></div>
+            <div><div class="text-[11px] font-medium" style="color: var(--shell-muted);">Nav Pattern</div><div id="spec-nav-style" class="mt-1 text-sm font-semibold" style="color: var(--shell-ink);"></div></div>
+            <div><div class="text-[11px] font-medium" style="color: var(--shell-muted);">Density</div><div id="spec-density" class="mt-1 text-sm font-semibold" style="color: var(--shell-ink);"></div></div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-6 border" style="background: var(--shell-surface); border-color: var(--shell-border);">
+          <div class="mb-3">
+            <h2 class="text-sm font-semibold" style="color: var(--shell-ink);">Vote & Share Your Preference</h2>
+            <p class="text-xs mt-0.5" style="color: var(--shell-muted);">Pick your favorite style below and copy your vote to reply.</p>
+          </div>
+          <div id="vote-options-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 mt-3"></div>
+          <div class="mt-3.5">
+            <label for="vote-note-input" class="block text-xs font-medium mb-1.5" style="color: var(--shell-muted);">Optional note</label>
+            <input id="vote-note-input" type="text" placeholder="e.g. Easiest to read at a glance..." class="shell-input w-full h-10 px-3.5 rounded-xl text-xs" />
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button id="copy-vote-btn" type="button" class="h-10 px-4 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer" style="background: var(--shell-accent); color: var(--shell-accent-ink);">
+              <span id="copy-vote-icon"></span>
+              <span id="copy-vote-label">Copy Vote Message</span>
+            </button>
+            <span id="vote-status-msg" class="text-xs font-medium" style="color: var(--shell-muted);"></span>
+          </div>
+          <div id="vote-preview-box" class="mt-3.5 p-3 rounded-xl text-xs border select-all" style="background: var(--shell-bg); border-color: var(--shell-border); color: var(--shell-muted);"></div>
+        </div>
+
+        <div class="rounded-2xl p-6 border" style="background: var(--shell-surface); border-color: var(--shell-border);">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <h2 class="text-sm font-semibold" style="color: var(--shell-ink);">Color Palette</h2>
+            <span class="text-xs" style="color: var(--shell-muted);">Click swatch to copy Hex</span>
+          </div>
+          <div id="spec-palette-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="rounded-2xl p-6 border" style="background: var(--shell-surface); border-color: var(--shell-border);">
+          <h2 class="text-sm font-semibold mb-4" style="color: var(--shell-ink);">Google Font Pairing</h2>
+          <div id="spec-fonts" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+
+        <div class="rounded-2xl p-6 border" style="background: var(--shell-surface); border-color: var(--shell-border);">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-semibold" style="color: var(--shell-ink);">Jump to Screen</h2>
+          </div>
+          <div id="screen-jump-bar" class="flex flex-wrap gap-2"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MOBILE VOTE MODAL (Bottom Sheet for WhatsApp reviewers) -->
+  <div id="mobile-vote-modal" class="fixed inset-0 z-[60] hidden md:hidden flex-col justify-end">
+    <div id="mobile-vote-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
+    <div class="relative w-full rounded-t-3xl p-5 pb-8 border-t shadow-2xl max-h-[85vh] overflow-y-auto" style="background: var(--shell-surface); border-color: var(--shell-border); color: var(--shell-ink);">
+      <div class="w-10 h-1 rounded-full mx-auto mb-4 opacity-30" style="background: var(--shell-muted);"></div>
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-base font-bold">Choose Your Favorite</h2>
+          <p class="text-xs" style="color: var(--shell-muted);">Pick a style and copy your reply for WhatsApp.</p>
+        </div>
+        <button id="close-mobile-vote-btn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold cursor-pointer" style="background: var(--shell-bg); color: var(--shell-muted);">✕</button>
+      </div>
+      <div id="mobile-vote-options" class="space-y-2 mb-4"></div>
+      <input id="mobile-vote-note" type="text" placeholder="Optional note (e.g. love the colors)..." class="shell-input w-full h-11 px-3.5 rounded-xl text-xs mb-3" />
+      <button id="mobile-copy-vote-btn" type="button" class="w-full h-12 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer" style="background: var(--shell-accent); color: var(--shell-accent-ink);">
+        <span id="mobile-copy-vote-label">Copy Vote Message</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const ICONS = {
+        dashboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>`,
+        patients: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+        alerts: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+        supervisor: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+        login: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>`,
+        back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`,
+        chevron: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
+        search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+        check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+        alertTriangle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+        info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+        copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+        lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+        share: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`
+      };
+
+      function icon(name, cls = "w-5 h-5") {
+        return `<span class="inline-flex items-center justify-center ${cls} [&>svg]:w-full [&>svg]:h-full">${ICONS[name] || ""}</span>`;
+      }
+
+      function copyTextSafely(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => onDone(true)).catch(() => fallbackCopy(text, onDone));
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          onDone(ok);
+        } catch (err) {
+          onDone(false);
+        }
+      }
+
+      const IDENTITIES = {
+        clinical: {
+          id: "clinical", num: 1, index: "Direction 01 of 04", shortName: "Clinical Minimal", pillName: "Clinical", brandName: "VelaMed", tagline: "Acute Ward Care & Rounds",
+          vibe: "Crisp hospital clarity built on airy white canvases, calm medical teal accents, and razor-clean hairline borders designed for zero visual fatigue during 12-hour shifts.",
+          radius: "12px", surfaceStyle: "Hairline Crisp", navStyle: "Flush Top-Line", density: "Airy Balanced",
+          brandSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-6 h-6"><rect x="3" y="3" width="22" height="22" rx="6" fill="#0D7A8A"/><path d="M14 8.5v11M8.5 14h11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+          palette: [{ role: "Canvas", hex: "#F6F9FA" }, { role: "Surface", hex: "#FFFFFF" }, { role: "Primary Teal", hex: "#0D7A8A" }, { role: "Deep Slate Ink", hex: "#0F252E" }, { role: "Stable Green", hex: "#15803D" }, { role: "Critical Crimson", hex: "#C81E3A" }],
+          fonts: [{ role: "Display", name: "Plus Jakarta Sans", css: "'Plus Jakarta Sans', sans-serif", sample: "Ward 4B Rounds" }, { role: "Body", name: "DM Sans", css: "'DM Sans', sans-serif", sample: "Administer 40mg IV" }, { role: "Vitals Mono", name: "JetBrains Mono", css: "'JetBrains Mono', monospace", sample: "98% SpO2 · 118/74" }]
+        },
+        warm: {
+          id: "warm", num: 2, index: "Direction 02 of 04", shortName: "Warm Human-Centric", pillName: "Warm", brandName: "Kindred Care", tagline: "Compassionate Patient Support",
+          vibe: "Approachable, calming human warmth combining cream-sand backgrounds, terracotta and sage tones, organic 22px rounded cards, and an editorial serif voice for bedside trust.",
+          radius: "22px", surfaceStyle: "Soft Elevated", navStyle: "Floating Pill Dock", density: "Generous Cozy",
+          brandSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-6 h-6"><circle cx="14" cy="14" r="11" fill="#C85A32"/><path d="M14 19.2s-5.2-3.3-5.2-6.7A3 3 0 0 1 14 10.7a3 3 0 0 1 5.2 1.8c0 3.4-5.2 6.7-5.2 6.7Z" fill="#FFFDF9"/></svg>`,
+          palette: [{ role: "Warm Sand", hex: "#FBF7F0" }, { role: "Cream Surface", hex: "#FFFFFF" }, { role: "Terracotta", hex: "#C85A32" }, { role: "Sage Care", hex: "#4E7A66" }, { role: "Espresso Ink", hex: "#2B221C" }, { role: "Alert Clay", hex: "#B83B3B" }],
+          fonts: [{ role: "Display", name: "Fraunces", css: "'Fraunces', Georgia, serif", sample: "Morning Care Plan" }, { role: "Body", name: "Manrope", css: "'Manrope', sans-serif", sample: "Gentle mobility check" }, { role: "Vitals Mono", name: "IBM Plex Mono", css: "'IBM Plex Mono', monospace", sample: "72 bpm · 36.8°C" }]
+        },
+        dark: {
+          id: "dark", num: 3, index: "Direction 03 of 04", shortName: "Modern Dark Command", pillName: "Dark", brandName: "Aegis Clinical", tagline: "High-Acuity ICU & Telemetry",
+          vibe: "Precision dark-mode command center crafted for night shifts and high-acuity wards: deep charcoal surfaces, crisp 4–6px corners, dense tabular telemetry, and unmistakable cyan/rose contrast.",
+          radius: "6px", surfaceStyle: "Sharp Contrast", navStyle: "Precision Command", density: "Compact Tactical",
+          brandSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-6 h-6"><rect x="3" y="3" width="22" height="22" rx="3" fill="#131C26" stroke="#22D3EE" stroke-width="1.8"/><path d="M6.5 14h4l2-5 3 10 2-5h4" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+          palette: [{ role: "Deep Slate", hex: "#0B1117" }, { role: "Charcoal Card", hex: "#131C26" }, { role: "Electric Cyan", hex: "#22D3EE" }, { role: "Emerald Vital", hex: "#10B981" }, { role: "Amber Caution", hex: "#F59E0B" }, { role: "Critical Rose", hex: "#FB7185" }],
+          fonts: [{ role: "Display", name: "Archivo", css: "'Archivo', sans-serif", sample: "ICU TELEMETRY" }, { role: "Body", name: "Public Sans", css: "'Public Sans', sans-serif", sample: "Titrate infusion rate" }, { role: "Vitals Mono", name: "JetBrains Mono", css: "'JetBrains Mono', monospace", sample: "HR 112 · SpO2 91%" }]
+        },
+        futuristic: {
+          id: "futuristic", num: 4, index: "Direction 04 of 04", shortName: "Calm Futuristic Tech", pillName: "Aura", brandName: "AuraCare", tagline: "Connected Ambient Care OS",
+          vibe: "Luminous, next-generation healthcare featuring soft lavender-ice ambient gradients, frosted translucent glass panels, floating navigation, and clean geometric typography.",
+          radius: "24px", surfaceStyle: "Frosted Glass", navStyle: "Floating Glass Bar", density: "Layered Ethereal",
+          brandSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-6 h-6"><defs><linearGradient id="auraGrad" x1="3" y1="3" x2="25" y2="25"><stop stop-color="#5B5CE6"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs><rect x="3" y="3" width="22" height="22" rx="8" fill="url(#auraGrad)"/><circle cx="14" cy="14" r="5" stroke="#FFFFFF" stroke-width="2.1"/><circle cx="14" cy="14" r="1.8" fill="#FFFFFF"/></svg>`,
+          palette: [{ role: "Ice Lavender", hex: "#EFF3FD" }, { role: "Frosted Glass", hex: "#FFFFFF" }, { role: "Periwinkle", hex: "#5B5CE6" }, { role: "Ice Cyan", hex: "#0284C7" }, { role: "Deep Indigo", hex: "#171A38" }, { role: "Pulse Rose", hex: "#D9385A" }],
+          fonts: [{ role: "Display", name: "Outfit", css: "'Outfit', sans-serif", sample: "Ambient Care Hub" }, { role: "Body", name: "Plus Jakarta Sans", css: "'Plus Jakarta Sans', sans-serif", sample: "Continuous SpO2 sync" }, { role: "Vitals Mono", name: "IBM Plex Mono", css: "'IBM Plex Mono', monospace", sample: "99% · 68 bpm" }]
+        }
+      };
+
+      let savedVote = "clinical";
+      let savedNote = "";
+      try {
+        savedVote = localStorage.getItem("care_mockup_vote") || "clinical";
+        savedNote = localStorage.getItem("care_mockup_note") || "";
+      } catch (err) {}
+
+      const STATE = {
+        theme: "clinical",
+        votedTheme: IDENTITIES[savedVote] ? savedVote : "clinical",
+        voteNote: savedNote,
+        screen: "dashboard",
+        previousScreen: "dashboard",
+        selectedPatientId: "pt-101",
+        selectedTaskId: "tsk-1",
+        patientSearch: "",
+        patientFilter: "all",
+        alertFilter: "all",
+        patients: [
+          { id: "pt-101", name: "Margaret Alvarez", initials: "MA", age: 68, sex: "F", room: "402-A", mrn: "MRN-48291", status: "critical", statusLabel: "Critical", diagnosis: "Post-op Mitral Valve Repair", physician: "Dr. R. Patel", notes: "SpO2 dipped to 91% during morning ambulation; elevated to 4L nasal cannula. Monitor respiratory effort every 15 min.", vitals: { hr: "108", bp: "146/88", spo2: "91%", temp: "37.8°C", rr: "22" } },
+          { id: "pt-102", name: "David Chen", initials: "DC", age: 54, sex: "M", room: "405-B", mrn: "MRN-51904", status: "watch", statusLabel: "Watch", diagnosis: "Diabetic Ketoacidosis Recovery", physician: "Dr. S. Lindholm", notes: "Anion gap closing steadily. Tolerating clear liquids well; reassess electrolytes after 11:00 lab draw.", vitals: { hr: "86", bp: "128/78", spo2: "97%", temp: "36.9°C", rr: "16" } },
+          { id: "pt-103", name: "Nadia Okafor", initials: "NO", age: 41, sex: "F", room: "408-A", mrn: "MRN-60318", status: "stable", statusLabel: "Stable", diagnosis: "Community-Acquired Pneumonia", physician: "Dr. M. Holloway", notes: "Afebrile for 24 hours on room air. Clear breath sounds bilaterally; candidate for evening discharge.", vitals: { hr: "72", bp: "118/72", spo2: "99%", temp: "36.6°C", rr: "14" } },
+          { id: "pt-104", name: "Arthur Pendelton", initials: "AP", age: 77, sex: "M", room: "411-A", mrn: "MRN-39112", status: "watch", statusLabel: "Watch", diagnosis: "CHF Exacerbation · Fall Risk", physician: "Dr. R. Patel", notes: "Net negative 1.4L overnight on IV furosemide. Mild bilateral ankle edema improving; bed alarm verified active.", vitals: { hr: "82", bp: "134/80", spo2: "95%", temp: "36.7°C", rr: "18" } },
+          { id: "pt-105", name: "Priya Subramanian", initials: "PS", age: 33, sex: "F", room: "414-B", mrn: "MRN-77420", status: "stable", statusLabel: "Stable", diagnosis: "Laparoscopic Appendectomy (Day 1)", physician: "Dr. H. Morales", notes: "Pain well controlled at 2/10 with oral acetaminophen. Incision clean, dry, and intact without erythema.", vitals: { hr: "70", bp: "114/70", spo2: "99%", temp: "36.8°C", rr: "14" } }
+        ],
+        tasks: [
+          { id: "tsk-1", patientId: "pt-101", title: "Repeat SpO2 & O2 Titration Check", due: "10:00", category: "Respiratory", completed: false, instructions: "Verify nasal cannula seated at 4L/min. Notify attending immediately if saturation remains below 93%.", steps: [{ id: "s1", text: "Confirm 4L/min O2 flowmeter & tubing seal", done: true }, { id: "s2", text: "Record 60-second resting SpO2 & respiratory rate", done: false }, { id: "s3", text: "Auscultate bilateral lower lung fields", done: false }] },
+          { id: "tsk-2", patientId: "pt-102", title: "Bedside Glucose & SubQ Insulin", due: "10:30", category: "Medication", completed: false, instructions: "Perform fingerstick capillary glucose prior to sliding-scale Lispro administration.", steps: [{ id: "s1", text: "Capture capillary blood glucose reading", done: false }, { id: "s2", text: "Cross-check sliding scale MAR protocol", done: false }] },
+          { id: "tsk-3", patientId: "pt-104", title: "Morning Fluid Balance & Weight", due: "11:00", category: "Assessment", completed: false, instructions: "Measure standing weight using bedside sling scale and reconcile overnight catheter output.", steps: [{ id: "s1", text: "Zero bedside scale & assist standing", done: true }, { id: "s2", text: "Calculate 24-hour net intake/output", done: false }] },
+          { id: "tsk-4", patientId: "pt-103", title: "Discharge Medication Teaching", due: "13:15", category: "Care Plan", completed: true, instructions: "Review 5-day oral azithromycin schedule and red-flag return precautions with patient.", steps: [{ id: "s1", text: "Confirm pharmacy pickup instructions", done: true }, { id: "s2", text: "Teach-back red flag respiratory symptoms", done: true }] }
+        ],
+        alerts: [
+          { id: "al-1", severity: "critical", severityLabel: "Critical", patientId: "pt-101", title: "Oxygen Saturation Drop (91% SpO2)", detail: "Margaret Alvarez · Room 402-A · Sustained <92% for 4 min", time: "3m ago", acknowledged: false },
+          { id: "al-2", severity: "warning", severityLabel: "Warning", patientId: "pt-102", title: "BMP Lab Draw Overdue by 15 min", detail: "David Chen · Room 405-B · Potassium recheck pending", time: "15m ago", acknowledged: false },
+          { id: "al-3", severity: "warning", severityLabel: "Warning", patientId: "pt-104", title: "Bed Exit Sensor Triggered", detail: "Arthur Pendelton · Room 411-A · High fall-risk protocol", time: "24m ago", acknowledged: false },
+          { id: "al-4", severity: "info", severityLabel: "Info", patientId: "pt-103", title: "Pharmacy Approved Oral Step-Down", detail: "Nadia Okafor · Room 408-A · Ready for discharge review", time: "41m ago", acknowledged: true }
+        ],
+        team: [
+          { name: "Elena Rostova, RN", role: "Lead Nurse · Wing A", load: "4 patients", status: "On Rounds" },
+          { name: "Marcus Vance, RN", role: "Telemetry RN · Wing B", load: "5 patients", status: "Med Pass" },
+          { name: "Hana Takahashi, CNA", role: "Care Tech · Float", load: "6 vitals", status: "Available" }
+        ],
+        approvals: [
+          { id: "apr-1", title: "PRN Pain Medication Override", requester: "Marcus Vance, RN", patientName: "Arthur Pendelton (411-A)", note: "Requesting 2mg IV morphine early window due to acute 7/10 discomfort.", status: "pending" },
+          { id: "apr-2", title: "Discharge Readiness Sign-Off", requester: "Elena Rostova, RN", patientName: "Nadia Okafor (408-A)", note: "Afebrile 24h, SpO2 99% room air, family transport confirmed for 16:00.", status: "pending" },
+          { id: "apr-3", title: "Fall-Risk Telemetry Escalation", requester: "Hana Takahashi, CNA", patientName: "Margaret Alvarez (402-A)", note: "Continuous pulse oximetry & sitter coverage requested until 18:00.", status: "pending" }
+        ]
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("app-toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.style.opacity = "1";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.style.opacity = "0"; }, 2000);
+      }
+
+      const getPatient = (id) => STATE.patients.find((p) => p.id === id) || STATE.patients[0];
+      const getTask = (id) => STATE.tasks.find((t) => t.id === id) || STATE.tasks[0];
+
+      function getStatusTone(status) {
+        if (status === "critical") return { color: "var(--app-danger)", bg: "var(--app-danger-soft)" };
+        if (status === "watch" || status === "warning") return { color: "var(--app-warn)", bg: "var(--app-warn-soft)" };
+        if (status === "info") return { color: "var(--app-info)", bg: "var(--app-info-soft)" };
+        return { color: "var(--app-secondary)", bg: "var(--app-secondary-soft)" };
+      }
+
+      function getDartFileName(screen) {
+        const map = { dashboard: "dashboard_screen.dart", patients: "patients_screen.dart", patient_detail: "patient_detail_screen.dart", task_detail: "task_detail_screen.dart", alerts: "alerts_screen.dart", supervisor: "supervisor_screen.dart", login: "login_screen.dart" };
+        return map[screen] || "app_shell.dart";
+      }
+
+      function buildVoteSummary() {
+        const chosen = IDENTITIES[STATE.votedTheme] || IDENTITIES.clinical;
+        const note = STATE.voteNote.trim();
+        return `My favorite app style: #${chosen.num} ${chosen.shortName} (${chosen.brandName})${note ? ` — "${note}"` : ""}`;
+      }
+
+      function navigate(screen, opts = {}) {
+        if (opts.patientId) STATE.selectedPatientId = opts.patientId;
+        if (opts.taskId) STATE.selectedTaskId = opts.taskId;
+        if (STATE.screen !== screen && screen !== "login") {
+          if (["dashboard", "patients", "alerts", "supervisor", "patient_detail"].includes(STATE.screen)) {
+            STATE.previousScreen = STATE.screen;
+          }
+        }
+        STATE.screen = screen;
+        renderAll();
+        window.scrollTo(0, 0);
+        const vp = document.getElementById("phone-viewport");
+        if (vp) vp.scrollTop = 0;
+      }
+
+      function renderTopControls() {
+        document.getElementById("identity-switcher").innerHTML = Object.values(IDENTITIES)
+          .map((idObj) => {
+            const active = STATE.theme === idObj.id;
+            return `<button type="button" data-select-theme="${idObj.id}" class="h-8 px-2.5 md:px-3 rounded-full text-[11px] md:text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1 border cursor-pointer" style="${active ? "background: var(--shell-accent); color: var(--shell-accent-ink); border-color: transparent;" : "background: var(--shell-bg); color: var(--shell-muted); border-color: var(--shell-border);"}"><span class="opacity-75">${idObj.num}.</span><span class="md:hidden">${idObj.pillName}</span><span class="hidden md:inline">${idObj.shortName}</span></button>`;
+          }).join("");
+
+        const isLogin = STATE.screen === "login";
+        document.getElementById("toggle-login-label").textContent = isLogin ? "App" : "Login";
+        document.getElementById("toggle-login-icon").innerHTML = icon(isLogin ? "back" : "login", "w-3.5 h-3.5");
+        const loginBtn = document.getElementById("toggle-login-btn");
+        loginBtn.style.background = isLogin ? "var(--shell-accent)" : "var(--shell-surface)";
+        loginBtn.style.color = isLogin ? "var(--shell-accent-ink)" : "var(--shell-ink)";
+        loginBtn.style.borderColor = isLogin ? "transparent" : "var(--shell-border)";
+      }
+
+      function renderVoteButtonsHtml() {
+        return Object.values(IDENTITIES).map((idObj) => {
+          const picked = STATE.votedTheme === idObj.id;
+          return `<button type="button" data-vote-theme="${idObj.id}" class="w-full text-left p-3 rounded-xl border flex items-center justify-between gap-3 cursor-pointer" style="${picked ? "background: var(--shell-accent-soft); border-color: var(--shell-accent);" : "background: var(--shell-bg); border-color: var(--shell-border);"}"><span class="flex items-center gap-2.5 min-w-0"><span class="shrink-0">${idObj.brandSvg}</span><span class="min-w-0"><span class="block text-xs font-bold truncate" style="color: var(--shell-ink);">${idObj.num}. ${idObj.shortName}</span><span class="block text-[11px] truncate" style="color: var(--shell-muted);">${idObj.brandName}</span></span></span><span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 border" style="${picked ? "background: var(--shell-accent); border-color: var(--shell-accent); color: var(--shell-accent-ink);" : "background: transparent; border-color: var(--shell-muted); color: transparent;"}">${icon("check", "w-3 h-3")}</span></button>`;
+        }).join("");
+      }
+
+      function renderSpecPanel() {
+        const idObj = IDENTITIES[STATE.theme];
+        document.body.setAttribute("data-shell-theme", STATE.theme);
+        document.getElementById("spec-direction-index").textContent = idObj.index;
+        document.getElementById("spec-direction-label").textContent = idObj.shortName;
+        document.getElementById("spec-brand-name").textContent = idObj.brandName;
+        document.getElementById("spec-vibe").textContent = idObj.vibe;
+        document.getElementById("spec-radius").textContent = idObj.radius;
+        document.getElementById("spec-surface-style").textContent = idObj.surfaceStyle;
+        document.getElementById("spec-nav-style").textContent = idObj.navStyle;
+        document.getElementById("spec-density").textContent = idObj.density;
+
+        const markEl = document.getElementById("spec-brand-mark");
+        markEl.innerHTML = idObj.brandSvg;
+        markEl.style.background = "var(--shell-bg)";
+        markEl.style.border = "1px solid var(--shell-border)";
+
+        document.getElementById("spec-palette-grid").innerHTML = idObj.palette.map((sw) =>
+          `<button type="button" data-copy-hex="${sw.hex}" class="text-left p-2.5 rounded-xl border flex items-center gap-3 cursor-pointer" style="background: var(--shell-bg); border-color: var(--shell-border);"><span class="w-9 h-9 rounded-lg shrink-0 border" style="background: ${sw.hex}; border-color: rgba(128,128,128,0.2);"></span><span class="min-w-0 flex-1"><span class="block text-[11px] truncate" style="color: var(--shell-muted);">${sw.role}</span><span class="block text-xs font-mono font-semibold" style="color: var(--shell-ink);" data-hex-label="${sw.hex}">${sw.hex}</span></span>${icon("copy", "w-3.5 h-3.5 opacity-50")}</button>`
+        ).join("");
+
+        document.getElementById("spec-fonts").innerHTML = idObj.fonts.map((f) =>
+          `<div class="p-3.5 rounded-xl border" style="background: var(--shell-bg); border-color: var(--shell-border);"><div class="text-[11px] font-medium" style="color: var(--shell-muted);">${f.role}</div><div class="mt-0.5 text-sm font-semibold" style="color: var(--shell-ink); font-family: ${f.css};">${f.name}</div><div class="mt-2 text-xs truncate" style="color: var(--shell-muted); font-family: ${f.css};">${f.sample}</div></div>`
+        ).join("");
+
+        const screens = [{ id: "dashboard", label: "Dashboard" }, { id: "patients", label: "Patients" }, { id: "patient_detail", label: "Patient Detail" }, { id: "task_detail", label: "Task Detail" }, { id: "alerts", label: "Alerts" }, { id: "supervisor", label: "Supervisor" }, { id: "login", label: "Login" }];
+        document.getElementById("screen-jump-bar").innerHTML = screens.map((sc) =>
+          `<button type="button" data-jump-screen="${sc.id}" class="h-9 px-3 rounded-lg text-xs font-medium border cursor-pointer" style="${STATE.screen === sc.id ? "background: var(--shell-accent-soft); color: var(--shell-accent); border-color: var(--shell-accent); font-weight: 600;" : "background: var(--shell-bg); color: var(--shell-muted); border-color: var(--shell-border);"}">${sc.label}</button>`
+        ).join("");
+
+        document.getElementById("active-dart-file").textContent = getDartFileName(STATE.screen);
+        const voteHtml = renderVoteButtonsHtml();
+        document.getElementById("vote-options-grid").innerHTML = voteHtml;
+        document.getElementById("mobile-vote-options").innerHTML = voteHtml;
+        document.getElementById("copy-vote-icon").innerHTML = icon("share", "w-3.5 h-3.5");
+        document.getElementById("vote-preview-box").textContent = buildVoteSummary();
+      }
+
+      function renderBottomNav() {
+        const navWrap = document.getElementById("phone-bottom-nav");
+        if (STATE.screen === "login") { navWrap.style.display = "none"; return; }
+        navWrap.style.display = "block";
+
+        const activeTab = STATE.screen === "patient_detail" ? "patients" : STATE.screen === "task_detail" ? "dashboard" : STATE.screen;
+        const unreadAlerts = STATE.alerts.filter((a) => !a.acknowledged).length;
+        const tabs = [{ id: "dashboard", label: "Dashboard", icon: "dashboard" }, { id: "patients", label: "Patients", icon: "patients" }, { id: "alerts", label: "Alerts", icon: "alerts", count: unreadAlerts }, { id: "supervisor", label: "Supervisor", icon: "supervisor" }];
+
+        document.getElementById("phone-bottom-nav-inner").innerHTML = tabs.map((t) => {
+          const isActive = activeTab === t.id;
+          let extra = "border-top: 2px solid transparent;";
+          if (isActive && STATE.theme === "clinical") extra = "border-top: 2px solid var(--app-accent);";
+          else if (isActive && STATE.theme === "warm") extra = "background: var(--app-accent-soft); border-radius: 20px;";
+          else if (isActive && STATE.theme === "dark") extra = "border-top: 2px solid var(--app-accent); background: rgba(34,211,238,0.08);";
+          else if (isActive && STATE.theme === "futuristic") extra = "background: var(--app-accent-soft); border-radius: 22px;";
+
+          return `<button type="button" data-nav-tab="${t.id}" class="relative min-h-[50px] flex flex-col items-center justify-center gap-0.5 py-1.5 cursor-pointer" style="color: ${isActive ? "var(--app-accent)" : "var(--app-muted)"}; ${extra}"><span class="relative inline-flex">${icon(t.icon, "w-[20px] h-[20px]")}${t.count > 0 ? `<span class="app-mono absolute -top-1.5 -right-2.5 min-w-[16px] h-[16px] px-1 text-[10px] font-bold flex items-center justify-center rounded-full" style="background: var(--app-danger); color: #fff;">${t.count}</span>` : ""}</span><span class="text-[10px] font-semibold">${t.label}</span></button>`;
+        }).join("");
+      }
+
+      function renderLoginScreen() {
+        const idObj = IDENTITIES[STATE.theme];
+        return `<div class="w-full px-5 pt-6 pb-8"><div class="flex items-center gap-3 mb-7"><div class="w-11 h-11 flex items-center justify-center shrink-0" style="background: var(--app-surface); border: 1px solid var(--app-border); border-radius: var(--app-radius-card);">${idObj.brandSvg}</div><div><div class="app-display text-lg font-bold leading-tight">${idObj.brandName}</div><div class="text-xs" style="color: var(--app-muted);">${idObj.tagline}</div></div></div><h2 class="app-display text-2xl font-bold leading-snug">Sign in to your care shift</h2><p class="mt-1.5 text-xs" style="color: var(--app-muted);">Access patient vitals, ward rounds, and supervisor handovers.</p><form id="login-form" class="mt-6 care-card space-y-4"><div><label class="block text-xs font-medium mb-1.5" style="color: var(--app-muted);">Staff ID or Work Email</label><input type="email" value="elena.rostova@velamed.org" class="care-input w-full h-11 px-3.5 text-sm" required /></div><div><label class="block text-xs font-medium mb-1.5" style="color: var(--app-muted);">Shift PIN</label><input type="password" value="••••••••" class="care-input w-full h-11 px-3.5 text-sm" required /></div><button type="submit" class="care-btn-primary w-full h-12 text-sm flex items-center justify-center gap-2 cursor-pointer"><span>Start Ward 4B Shift</span>${icon("chevron", "w-4 h-4")}</button><button type="button" data-quick-login="true" class="care-btn-ghost w-full h-11 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer">${icon("lock", "w-3.5 h-3.5")}<span>Tap Hospital NFC Badge</span></button></form></div>`;
+      }
+
+      function renderDashboardScreen() {
+        const idObj = IDENTITIES[STATE.theme];
+        const openTasks = STATE.tasks.filter((t) => !t.completed);
+        const unreadAlerts = STATE.alerts.filter((a) => !a.acknowledged).length;
+        const pendingApprovals = STATE.approvals.filter((a) => a.status === "pending").length;
+        const completedCount = STATE.tasks.filter((t) => t.completed).length;
+        const completionPct = Math.round((completedCount / STATE.tasks.length) * 100);
+        const isDark = STATE.theme === "dark";
+
+        return `<div class="w-full px-4 pt-3 pb-4 flex flex-col" style="gap: var(--app-section-gap);">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 flex items-center justify-center shrink-0" style="background: var(--app-surface); border: 1px solid var(--app-border); border-radius: var(--app-radius-btn);">${idObj.brandSvg}</div>
+              <div class="min-w-0"><div class="text-[11px] truncate" style="color: var(--app-muted);">${idObj.brandName} · Ward 4B</div><h2 class="app-display text-base font-bold truncate">Elena Rostova, RN</h2></div>
+            </div>
+            <button type="button" data-jump-screen="login" class="h-8 px-2.5 text-[11px] font-semibold care-btn-ghost cursor-pointer shrink-0">Sign out</button>
+          </div>
+          ${STATE.alerts.some((a) => a.severity === "critical" && !a.acknowledged) ? `<button type="button" data-jump-screen="alerts" class="w-full text-left care-card alert-card-critical flex items-center justify-between gap-3 cursor-pointer"><div class="flex items-center gap-2.5 min-w-0"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: var(--app-danger-soft); color: var(--app-danger);">${icon("alertTriangle", "w-4 h-4")}</span><div class="min-w-0"><div class="text-xs font-bold truncate" style="color: var(--app-danger);">SpO2 Alert · Room 402-A</div><div class="text-[11px] truncate">Margaret Alvarez · 91% SpO2</div></div></div>${icon("chevron", "w-4 h-4 shrink-0")}</button>` : ""}
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-jump-screen="patients" class="text-left care-card care-card-interactive"><div class="text-[11px]" style="color: var(--app-muted);">Active Patients</div><div class="mt-1.5 flex items-baseline justify-between"><span class="app-display app-mono text-2xl font-bold">${STATE.patients.length}</span><span class="text-[11px] font-medium" style="color: var(--app-danger);">1 critical</span></div></button>
+            <button type="button" data-jump-screen="alerts" class="text-left care-card care-card-interactive"><div class="text-[11px]" style="color: var(--app-muted);">Open Alerts</div><div class="mt-1.5 flex items-baseline justify-between"><span class="app-display app-mono text-2xl font-bold" style="color: ${unreadAlerts > 0 ? "var(--app-warn)" : "var(--app-secondary)"};">${unreadAlerts}</span><span class="text-[11px]" style="color: var(--app-muted);">active</span></div></button>
+            <button type="button" data-open-task="${openTasks[0] ? openTasks[0].id : STATE.tasks[0].id}" class="text-left care-card care-card-interactive"><div class="text-[11px]" style="color: var(--app-muted);">Tasks Due</div><div class="mt-1.5 flex items-baseline justify-between"><span class="app-display app-mono text-2xl font-bold" style="color: var(--app-accent);">${openTasks.length}</span><span class="app-mono text-[11px]" style="color: var(--app-muted);">${completionPct}% done</span></div></button>
+            <button type="button" data-jump-screen="supervisor" class="text-left care-card care-card-interactive"><div class="text-[11px]" style="color: var(--app-muted);">Approvals</div><div class="mt-1.5 flex items-baseline justify-between"><span class="app-display app-mono text-2xl font-bold">${pendingApprovals}</span><span class="text-[11px]" style="color: var(--app-muted);">pending</span></div></button>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-2"><h3 class="app-display text-sm font-bold">Priority Patients</h3><button type="button" data-jump-screen="patients" class="text-xs font-semibold cursor-pointer" style="color: var(--app-accent);">View all</button></div>
+            <div class="care-card !p-0 overflow-hidden">${STATE.patients.slice(0, 3).map((pt, idx) => { const tone = getStatusTone(pt.status); return `<button type="button" data-open-patient="${pt.id}" class="w-full text-left px-3.5 py-3 flex items-center justify-between gap-3 cursor-pointer ${idx > 0 ? "border-t care-divider" : ""}"><div class="flex items-center gap-3 min-w-0"><span class="w-9 h-9 flex items-center justify-center text-xs font-bold shrink-0" style="background: ${tone.bg}; color: ${tone.color}; border-radius: ${isDark ? "4px" : "999px"};">${pt.initials}</span><div class="min-w-0"><div class="text-xs font-bold truncate">${pt.name}</div><div class="text-[11px] truncate" style="color: var(--app-muted);">${pt.room} · <span class="font-semibold" style="color: ${tone.color};">${pt.statusLabel}</span> · ${pt.vitals.spo2}</div></div></div>${icon("chevron", "w-4 h-4 shrink-0 opacity-50")}</button>`; }).join("")}</div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-2"><h3 class="app-display text-sm font-bold">Today's Care Tasks</h3><span class="app-mono text-[11px]" style="color: var(--app-muted);">${completedCount}/${STATE.tasks.length} done</span></div>
+            <div class="space-y-2">${STATE.tasks.map((tsk) => { const pt = getPatient(tsk.patientId); return `<div class="care-card flex items-center gap-3 !py-3"><button type="button" data-toggle-task="${tsk.id}" class="w-6 h-6 rounded-md flex items-center justify-center shrink-0 border cursor-pointer" style="${tsk.completed ? "background: var(--app-secondary); border-color: var(--app-secondary); color: #fff;" : "border-color: var(--app-muted); color: transparent;"}">${icon("check", "w-3.5 h-3.5")}</button><button type="button" data-open-task="${tsk.id}" class="flex-1 min-w-0 text-left cursor-pointer"><div class="text-xs font-semibold truncate ${tsk.completed ? "line-through opacity-60" : ""}">${tsk.title}</div><div class="text-[11px] truncate" style="color: var(--app-muted);">${pt.name} · ${tsk.due}</div></button></div>`; }).join("")}</div>
+          </div>
+        </div>`;
+      }
+
+      function renderPatientsScreen() {
+        const q = STATE.patientSearch.trim().toLowerCase();
+        const filtered = STATE.patients.filter((p) => (STATE.patientFilter === "all" || p.status === STATE.patientFilter) && (!q || p.name.toLowerCase().includes(q) || p.room.toLowerCase().includes(q) || p.diagnosis.toLowerCase().includes(q)));
+        const isDark = STATE.theme === "dark";
+        return `<div class="w-full px-4 pt-3 pb-4 flex flex-col" style="gap: var(--app-section-gap);">
+          <div class="flex items-baseline justify-between"><h2 class="app-display text-lg font-bold">Patients</h2><span class="app-mono text-xs" style="color: var(--app-muted);">${filtered.length} of ${STATE.patients.length}</span></div>
+          <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--app-muted);">${icon("search", "w-4 h-4")}</span><input id="patient-search-input" type="search" value="${STATE.patientSearch.replace(/"/g, "&quot;")}" placeholder="Search name, room, diagnosis..." class="care-input w-full h-11 pl-9 pr-3.5 text-xs" /></div>
+          <div class="grid grid-cols-4 gap-1 p-1" style="background: var(--app-surface-2); border-radius: var(--app-radius-btn);">${["all", "critical", "watch", "stable"].map((id) => `<button type="button" data-patient-filter="${id}" class="h-9 text-[11px] font-semibold capitalize cursor-pointer" style="${STATE.patientFilter === id ? "background: var(--app-surface); color: var(--app-ink); border-radius: calc(var(--app-radius-btn) - 2px);" : "color: var(--app-muted);"}">${id}</button>`).join("")}</div>
+          <div class="space-y-2.5">${filtered.map((pt) => { const tone = getStatusTone(pt.status); return `<button type="button" data-open-patient="${pt.id}" class="w-full text-left care-card care-card-interactive block"><div class="flex items-start justify-between gap-2"><div class="flex items-center gap-2.5 min-w-0"><span class="w-10 h-10 flex items-center justify-center text-xs font-bold shrink-0" style="background: ${tone.bg}; color: ${tone.color}; border-radius: ${isDark ? "4px" : "999px"};">${pt.initials}</span><div class="min-w-0"><div class="text-sm font-bold truncate">${pt.name}</div><div class="text-[11px] truncate" style="color: var(--app-muted);">${pt.age}${pt.sex} · Room ${pt.room} · ${pt.physician}</div></div></div><span class="text-[11px] font-bold px-2 py-0.5 shrink-0" style="color: ${tone.color}; background: ${tone.bg}; border-radius: 6px;">${pt.statusLabel}</span></div><div class="mt-2.5 text-xs font-medium">${pt.diagnosis}</div><div class="mt-2.5 pt-2.5 border-t care-divider flex justify-between text-[11px] app-mono" style="color: var(--app-muted);"><span>HR <strong>${pt.vitals.hr}</strong></span><span>BP <strong>${pt.vitals.bp}</strong></span><span>SpO2 <strong style="color: ${pt.status === "critical" ? "var(--app-danger)" : "var(--app-ink)"};">${pt.vitals.spo2}</strong></span></div></button>`; }).join("")}</div>
+        </div>`;
+      }
+
+      function renderPatientDetailScreen() {
+        const pt = getPatient(STATE.selectedPatientId);
+        const tone = getStatusTone(pt.status);
+        const ptTasks = STATE.tasks.filter((t) => t.patientId === pt.id);
+        const isDark = STATE.theme === "dark";
+        return `<div class="w-full px-4 pt-3 pb-4 flex flex-col" style="gap: var(--app-section-gap);">
+          <div class="flex items-center justify-between"><button type="button" data-go-back="true" class="h-9 pr-2 flex items-center gap-1 text-xs font-semibold cursor-pointer" style="color: var(--app-accent);">${icon("back", "w-4 h-4")}<span>Back</span></button><span class="app-mono text-[11px]" style="color: var(--app-muted);">${pt.mrn}</span></div>
+          <div class="care-card"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><span class="w-12 h-12 flex items-center justify-center text-sm font-bold shrink-0" style="background: ${tone.bg}; color: ${tone.color}; border-radius: ${isDark ? "5px" : "999px"};">${pt.initials}</span><div class="min-w-0"><h2 class="app-display text-base font-bold truncate">${pt.name}</h2><div class="text-xs" style="color: var(--app-muted);">${pt.age}y ${pt.sex} · Room ${pt.room}</div></div></div><span class="text-xs font-bold" style="color: ${tone.color};">${pt.statusLabel}</span></div><div class="mt-3 pt-3 border-t care-divider text-xs"><div class="font-semibold">${pt.diagnosis}</div><div style="color: var(--app-muted);">Attending: ${pt.physician}</div></div></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="care-card !py-3"><div class="text-[11px]" style="color: var(--app-muted);">Heart Rate</div><div class="mt-1 app-mono text-xl font-bold">${pt.vitals.hr} <span class="text-xs font-normal opacity-60">bpm</span></div></div>
+            <div class="care-card !py-3"><div class="text-[11px]" style="color: var(--app-muted);">Blood Pressure</div><div class="mt-1 app-mono text-xl font-bold">${pt.vitals.bp}</div></div>
+            <div class="care-card !py-3" style="${pt.status === "critical" ? "border-color: var(--app-danger);" : ""}"><div class="text-[11px]" style="color: var(--app-muted);">Oxygen (SpO2)</div><div class="mt-1 app-mono text-xl font-bold" style="color: ${pt.status === "critical" ? "var(--app-danger)" : "var(--app-secondary)"};">${pt.vitals.spo2}</div></div>
+            <div class="care-card !py-3"><div class="text-[11px]" style="color: var(--app-muted);">Temperature</div><div class="mt-1 app-mono text-xl font-bold">${pt.vitals.temp}</div></div>
+          </div>
+          <div class="care-card"><div class="text-xs font-bold mb-1">Clinical Note</div><p class="text-xs leading-relaxed" style="color: var(--app-muted);">${pt.notes}</p></div>
+          <div class="space-y-2">${ptTasks.map((tsk) => `<button type="button" data-open-task="${tsk.id}" class="w-full text-left care-card flex items-center justify-between !py-3 cursor-pointer"><div><div class="text-xs font-semibold">${tsk.title}</div><div class="text-[11px]" style="color: var(--app-muted);">${tsk.category} · Due ${tsk.due}</div></div>${icon("chevron", "w-4 h-4 opacity-50")}</button>`).join("")}</div>
+          <div class="grid grid-cols-2 gap-2.5"><button type="button" data-toast="Vitals logged for ${pt.name}" class="care-btn-primary h-11 text-xs cursor-pointer">Record Vitals</button><button type="button" data-toast="Escalated to supervisor" class="care-btn-ghost h-11 text-xs font-semibold cursor-pointer">Escalate</button></div>
+        </div>`;
+      }
+
+      function renderTaskDetailScreen() {
+        const tsk = getTask(STATE.selectedTaskId);
+        const pt = getPatient(tsk.patientId);
+        return `<div class="w-full px-4 pt-3 pb-4 flex flex-col" style="gap: var(--app-section-gap);">
+          <div class="flex items-center justify-between"><button type="button" data-go-back="true" class="h-9 pr-2 flex items-center gap-1 text-xs font-semibold cursor-pointer" style="color: var(--app-accent);">${icon("back", "w-4 h-4")}<span>Back</span></button><span class="text-xs font-semibold" style="color: ${tsk.completed ? "var(--app-secondary)" : "var(--app-warn)"};">${tsk.completed ? "Completed" : "In Progress"}</span></div>
+          <div class="care-card"><div class="text-[11px]" style="color: var(--app-muted);">${tsk.category} · Due ${tsk.due}</div><h2 class="app-display text-lg font-bold mt-1">${tsk.title}</h2><button type="button" data-open-patient="${pt.id}" class="mt-3 w-full pt-3 border-t care-divider flex justify-between items-center text-left cursor-pointer"><div><div class="text-[11px]" style="color: var(--app-muted);">Patient</div><div class="text-xs font-bold">${pt.name} · Room ${pt.room}</div></div>${icon("chevron", "w-4 h-4")}</button></div>
+          <div class="care-card"><div class="text-xs font-bold mb-1">Instructions</div><p class="text-xs leading-relaxed" style="color: var(--app-muted);">${tsk.instructions}</p></div>
+          <div class="care-card space-y-2.5">${tsk.steps.map((st) => `<button type="button" data-toggle-step="${tsk.id}:${st.id}" class="w-full text-left flex items-start gap-2.5 cursor-pointer"><span class="w-5 h-5 mt-0.5 rounded flex items-center justify-center shrink-0 border" style="${st.done ? "background: var(--app-secondary); border-color: var(--app-secondary); color: #fff;" : "border-color: var(--app-muted); color: transparent;"}">${icon("check", "w-3 h-3")}</span><span class="text-xs ${st.done ? "line-through opacity-60" : ""}">${st.text}</span></button>`).join("")}</div>
+          <button type="button" data-complete-task-detail="${tsk.id}" class="care-btn-primary w-full h-12 text-sm cursor-pointer">${tsk.completed ? "Reopen Care Task" : "Sign & Mark Complete"}</button>
+        </div>`;
+      }
+
+      function renderAlertsScreen() {
+        const filtered = STATE.alerts.filter((a) => STATE.alertFilter === "all" || a.severity === STATE.alertFilter);
+        return `<div class="w-full px-4 pt-3 pb-4 flex flex-col" style="gap: var(--app-section-gap);">
+          <div class="flex items-center justify-between"><h2 class="app-display text-lg font-bold">Clinical Alerts</h2><button type="button" data-ack-all-alerts="true" class="text-xs font-semibold cursor-pointer" style="color: var(--app-accent);">Ack all</button></div>
+          <div class="grid grid-cols-4 gap-1 p-1" style="background: var(--app-surface-2); border-radius: var(--app-radius-btn);">${["all", "critical", "warning", "info"].map((id) => `<button type="button" data-alert-filter="${id}" class="h-9 text-[11px] font-semibold capitalize cursor-pointer" style="${STATE.alertFilter === id ? "background: var(--app-surface); color: var(--app-ink); border-radius: calc(var(--app-radius-btn) - 2px);" : "color: var(--app-muted);"}">${id}</button>`).join("")}</div>
+          <div class="space-y-2.5">${filtered.map((al) => { const tone = getStatusTone(al.severity); const isCrit = al.severity === "critical" && !al.acknowledged; return `<div class="care-card ${isCrit ? "alert-card-critical" : ""} ${al.acknowledged ? "opacity-75" : ""}"><div class="flex items-start gap-3"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: ${tone.bg}; color: ${tone.color};">${icon(al.severity === "info" ? "info" : "alertTriangle", "w-4 h-4")}</span><div class="min-w-0 flex-1"><div class="flex justify-between text-[11px]"><span class="font-bold" style="color: ${tone.color};">${al.severityLabel}</span><span class="app-mono" style="color: var(--app-muted);">${al.time}</span></div><div class="text-xs font-bold mt-0.5">${al.title}</div><div class="text-[11px] mt-0.5" style="color: var(--app-muted);">${al.detail}</div><div class="mt-3 flex gap-2">${!al.acknowledged ? `<button type="button" data-ack-alert="${al.id}" class="care-btn-primary h-8 px-3 text-[11px] cursor-pointer">Acknowledge</button>` : `<span class="text-[11px] font-medium" style="color: var(--app-secondary);">Acknowledged</span>`}<button type="button" data-open-patient="${al.patientId}" class="care-btn-ghost h-8 px-3 text-[11px] font-semibold cursor-pointer">Patient</button></div></div></div></div>`; }).join("")}</div>
+        </div>`;
+      }
+
+      function renderSupervisorScreen() {
+        const pendingCount = STATE.approvals.filter((a) => a.status === "pending").length;
+        return `<div class="w-full px-4 pt-3 pb-4 flex flex-col" style="gap: var(--app-section-gap);">
+          <div class="flex items-baseline justify-between"><div><h2 class="app-display text-lg font-bold">Supervisor Desk</h2><div class="text-[11px]" style="color: var(--app-muted);">Ward 4B Staffing & Sign-Offs</div></div><span class="app-mono text-xs font-semibold" style="color: var(--app-accent);">${pendingCount} pending</span></div>
+          <div class="care-card !p-0 overflow-hidden">${STATE.team.map((m, idx) => `<div class="px-3.5 py-3 flex justify-between items-center ${idx > 0 ? "border-t care-divider" : ""}"><div class="min-w-0"><div class="text-xs font-bold truncate">${m.name}</div><div class="text-[11px]" style="color: var(--app-muted);">${m.role}</div></div><div class="text-right shrink-0"><div class="app-mono text-xs font-semibold">${m.load}</div><div class="text-[10px]" style="color: var(--app-secondary);">${m.status}</div></div></div>`).join("")}</div>
+          <div class="space-y-2.5">${STATE.approvals.map((item) => `<div class="care-card"><div class="flex justify-between gap-2"><div class="text-xs font-bold">${item.title}</div>${item.status !== "pending" ? `<span class="text-[11px] font-bold" style="color: ${item.status === "approved" ? "var(--app-secondary)" : "var(--app-warn)"};">${item.status === "approved" ? "Approved" : "Deferred"}</span>` : ""}</div><div class="text-[11px] mt-1" style="color: var(--app-muted);">${item.requester} · ${item.patientName}</div><p class="text-xs mt-2">${item.note}</p>${item.status === "pending" ? `<div class="mt-3 grid grid-cols-2 gap-2"><button type="button" data-approval-action="${item.id}:approved" class="care-btn-primary h-9 text-xs cursor-pointer">Approve</button><button type="button" data-approval-action="${item.id}:deferred" class="care-btn-ghost h-9 text-xs font-semibold cursor-pointer">Request Info</button></div>` : ""}</div>`).join("")}</div>
+        </div>`;
+      }
+
+      function renderPhone() {
+        document.getElementById("phone-app").setAttribute("data-theme", STATE.theme);
+        const vp = document.getElementById("phone-viewport");
+        const map = { login: renderLoginScreen, patients: renderPatientsScreen, patient_detail: renderPatientDetailScreen, task_detail: renderTaskDetailScreen, alerts: renderAlertsScreen, supervisor: renderSupervisorScreen, dashboard: renderDashboardScreen };
+        vp.innerHTML = (map[STATE.screen] || renderDashboardScreen)();
+        renderBottomNav();
+      }
+
+      function renderAll() {
+        renderTopControls();
+        renderSpecPanel();
+        renderPhone();
+      }
+
+      function toggleVoteModal(show) {
+        const modal = document.getElementById("mobile-vote-modal");
+        modal.classList.toggle("hidden", !show);
+        modal.classList.toggle("flex", show);
+      }
+
+      document.addEventListener("click", (e) => {
+        if (e.target.id === "mobile-vote-backdrop" || e.target.id === "close-mobile-vote-btn") { toggleVoteModal(false); return; }
+        const btn = e.target.closest("button");
+        if (!btn) return;
+
+        if (btn.id === "open-mobile-vote-btn") { toggleVoteModal(true); return; }
+        if (btn.dataset.selectTheme) { STATE.theme = btn.dataset.selectTheme; renderAll(); return; }
+        if (btn.dataset.voteTheme) {
+          STATE.votedTheme = btn.dataset.voteTheme;
+          STATE.theme = btn.dataset.voteTheme;
+          try { localStorage.setItem("care_mockup_vote", STATE.votedTheme); } catch (err) {}
+          renderAll();
+          return;
+        }
+        if (btn.id === "copy-vote-btn" || btn.id === "mobile-copy-vote-btn") {
+          copyTextSafely(buildVoteSummary(), (ok) => {
+            showToast(ok ? "Vote copied! Paste in WhatsApp" : "Select & copy your vote");
+            if (btn.id === "mobile-copy-vote-btn") toggleVoteModal(false);
+          });
+          return;
+        }
+        if (btn.id === "toggle-login-btn") { navigate(STATE.screen === "login" ? (STATE.previousScreen || "dashboard") : "login"); return; }
+        if (btn.dataset.copyHex) { copyTextSafely(btn.dataset.copyHex, () => showToast(`Copied ${btn.dataset.copyHex}`)); return; }
+        if (btn.dataset.jumpScreen) { navigate(btn.dataset.jumpScreen); return; }
+        if (btn.dataset.navTab) { navigate(btn.dataset.navTab); return; }
+        if (btn.dataset.goBack) { navigate(STATE.previousScreen || "dashboard"); return; }
+        if (btn.dataset.openPatient) { navigate("patient_detail", { patientId: btn.dataset.openPatient }); return; }
+        if (btn.dataset.openTask) { navigate("task_detail", { taskId: btn.dataset.openTask }); return; }
+        if (btn.dataset.toggleTask) { const t = getTask(btn.dataset.toggleTask); t.completed = !t.completed; renderPhone(); showToast(t.completed ? "Task completed" : "Task reopened"); return; }
+        if (btn.dataset.toggleStep) { const [tid, sid] = btn.dataset.toggleStep.split(":"); const st = getTask(tid).steps.find((s) => s.id === sid); if (st) { st.done = !st.done; renderPhone(); } return; }
+        if (btn.dataset.completeTaskDetail) { const t = getTask(btn.dataset.completeTaskDetail); t.completed = !t.completed; if (t.completed) t.steps.forEach((s) => (s.done = true)); renderPhone(); showToast(t.completed ? "Task signed & completed" : "Task reopened"); return; }
+        if (btn.dataset.patientFilter) { STATE.patientFilter = btn.dataset.patientFilter; renderPhone(); return; }
+        if (btn.dataset.alertFilter) { STATE.alertFilter = btn.dataset.alertFilter; renderPhone(); return; }
+        if (btn.dataset.ackAlert) { const a = STATE.alerts.find((x) => x.id === btn.dataset.ackAlert); if (a) { a.acknowledged = true; renderPhone(); showToast("Alert acknowledged"); } return; }
+        if (btn.dataset.ackAllAlerts) { STATE.alerts.forEach((a) => (a.acknowledged = true)); renderPhone(); showToast("All alerts acknowledged"); return; }
+        if (btn.dataset.approvalAction) { const [id, st] = btn.dataset.approvalAction.split(":"); const ap = STATE.approvals.find((a) => a.id === id); if (ap) { ap.status = st; renderPhone(); showToast(st === "approved" ? "Approved" : "Info requested"); } return; }
+        if (btn.dataset.quickLogin) { navigate("dashboard"); showToast("NFC badge verified"); return; }
+        if (btn.dataset.toast) { showToast(btn.dataset.toast); }
+      });
+
+      document.addEventListener("input", (e) => {
+        if (!e.target) return;
+        if (e.target.id === "patient-search-input") {
+          STATE.patientSearch = e.target.value;
+          const pos = e.target.selectionStart;
+          renderPhone();
+          const ni = document.getElementById("patient-search-input");
+          if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+        }
+        if (e.target.id === "vote-note-input" || e.target.id === "mobile-vote-note") {
+          STATE.voteNote = e.target.value;
+          try { localStorage.setItem("care_mockup_note", STATE.voteNote); } catch (err) {}
+          document.getElementById("vote-preview-box").textContent = buildVoteSummary();
+        }
+      });
+
+      document.addEventListener("submit", (e) => {
+        if (e.target && e.target.id === "login-form") {
+          e.preventDefault();
+          navigate("dashboard");
+          showToast("Signed in to Ward 4B");
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
